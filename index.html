@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Site Interativo Completo</title>
+    
+    <!-- ESTILO (CSS) INCLUÍDO DIRETAMENTE -->
+    <style>
+        /* Configurações Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Variáveis de Cores para os Temas */
+        .light-mode {
+            --bg-color: #f4f7f6;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --primary-color: #007bff;
+            --header-bg: #1e293b;
+            --header-text: #ffffff;
+        }
+
+        .dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --primary-color: #3b82f6;
+            --header-bg: #0f172a;
+            --header-text: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Layout Principal */
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Botões e Elementos Interativos */
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .like-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-like {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .btn-like:active {
+            transform: scale(0.95);
+        }
+
+        #like-count {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <!-- ESTRUTURA (HTML) -->
+    <header>
+        <h1>Meu Site Interativo</h1>
+        <button id="theme-toggle" class="btn">Alternar Tema</button>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Sobre o Projeto</h2>
+            <p>Este arquivo unificado contém toda a estrutura, estilo visual e inteligência da página rodando juntos de forma simples e rápida.</p>
+        </section>
+
+        <section class="card interaction">
+            <h2>Interação em Tempo Real</h2>
+            <p>Clique no botão abaixo para testar a contagem de cliques controlada pelo JavaScript:</p>
+            <div class="like-section">
+                <button id="like-btn" class="btn-like">❤️ Curtir</button>
+                <p><span id="like-count">0</span> curtidas</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Código HTML, CSS e JS unificado.</p>
+    </footer>
+
+    <!-- COMPORTAMENTO (JAVASCRIPT) INCLUÍDO DIRETAMENTE -->
+    <script>
+        // Seleção dos elementos do HTML
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const likeBtn = document.getElementById('like-btn');
+        const likeCountLabel = document.getElementById('like-count');
+
+        // Variável de controle do contador
+        let totalLikes = 0;
+
+        // Evento 1: Alternar entre Modo Claro e Modo Escuro
+        themeToggleBtn.addEventListener('click', () => {
+            const body = document.body;
+            
+            if (body.classList.contains('light-mode')) {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+            } else {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+            }
+        });
+
+        // Evento 2: Incrementar o contador de curtidas
+        likeBtn.addEventListener('click', () => {
+            totalLikes++;
+            likeCountLabel.textContent = totalLikes;
+        });
+    </script>
+</body>
+</html>
